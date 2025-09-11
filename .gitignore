@@ -3,3 +3,4 @@ front-end/node_modules
 back-end (Java)/UserService/src/main/resources/application.properties
 front-end/.env
 back-end (Java)/UserService/firebase.json
+front-end/.kiro

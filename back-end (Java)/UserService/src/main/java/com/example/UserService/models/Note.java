@@ -27,12 +27,9 @@ public class Note {
     @JsonBackReference
     private User user;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "content_id", nullable = false)
-    private Content content;
-
-    @Column(name = "diagram_link")
-    private String diagramLink;
+    private String title;
+    private String type;
+    private String contentUrl;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

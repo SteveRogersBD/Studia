@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/files")
@@ -19,12 +20,13 @@ public class FileController {
     private FirebaseStorageService firebaseStorageService;
 
     @PostMapping("/upload")
-    public ResponseEntity<String> uploadFile(@RequestParam("file") MultipartFile file) {
+    public ResponseEntity<Map<String,String>> uploadFile(@RequestParam("file") MultipartFile file) {
         try {
             String fileUrl = firebaseStorageService.uploadFile(file);
-            return ResponseEntity.ok(fileUrl);
+            return ResponseEntity.ok(Map.of("link",fileUrl));
         } catch (IOException e) {
-            return ResponseEntity.status(500).body("File upload failed: " + e.getMessage());
+            return ResponseEntity.status(500).body(Map.of("error","File upload failed: "
+                    + e.getMessage()));
         }
     }
 }

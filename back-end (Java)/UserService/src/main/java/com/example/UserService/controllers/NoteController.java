@@ -18,9 +18,8 @@ public class NoteController {
 
     @PostMapping
     public ResponseEntity<Note> createNote(@PathVariable Long userId,
-                                           @RequestParam Long contentId,
                                            @RequestBody Note note) {
-        return ResponseEntity.ok(noteService.createNote(userId, contentId, note));
+        return ResponseEntity.ok(noteService.createNote(userId,note));
     }
 
     @GetMapping("/{id}")

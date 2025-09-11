@@ -20,11 +20,9 @@ public class NoteService {
     @Autowired
     private ContentService contentService;
 
-    public Note createNote(Long userId, Long contentId, Note note) {
+    public Note createNote(Long userId, Note note) {
         User user = userService.getUserById(userId);
-        Content content = contentService.getContent(contentId);
         note.setUser(user);
-        note.setContent(content);
         return noteRepo.save(note);
     }
 
@@ -44,8 +42,6 @@ public class NoteService {
 
     public Note updateNote(Long userId, Long id, Note noteDetails) {
         Note note = getNoteById(userId, id);
-        note.setContent(noteDetails.getContent());
-        note.setDiagramLink(noteDetails.getDiagramLink());
         return noteRepo.save(note);
     }
 

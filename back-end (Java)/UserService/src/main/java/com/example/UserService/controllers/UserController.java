@@ -2,6 +2,9 @@ package com.example.UserService.controllers;
 
 import com.example.UserService.models.User;
 import com.example.UserService.services.UserService;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -43,4 +46,23 @@ public class UserController {
         User user = userService.deleteUser(id);
         return new ResponseEntity<>(user,HttpStatus.OK);
     }
+
+
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class LoginRequest {
+        private String email;
+        private String password;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<User> logInUser(@RequestBody LoginRequest loginRequest) {
+        User user = userService.login(loginRequest.getEmail(), loginRequest.getPassword());
+        return new ResponseEntity<>(user, HttpStatus.OK);
+    }
+
+
+
 }

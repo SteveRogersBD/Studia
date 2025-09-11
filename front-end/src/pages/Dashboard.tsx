@@ -38,14 +38,7 @@ const Dashboard: React.FC = () => {
       subtitle: 'Ready to review',
       icon: CreditCard,
       trend: { value: '8%', isPositive: true },
-    },
-    {
-      title: 'Study Hours',
-      value: '14.5h',
-      subtitle: 'This week',
-      icon: Clock,
-      trend: { value: '2h', isPositive: true },
-    },
+    }
   ];
 
   const quickActions = [
@@ -82,22 +75,6 @@ const Dashboard: React.FC = () => {
     },
   ];
 
-  const pinnedNotes = [
-    {
-      title: 'Final Exam Study Guide',
-      subject: 'Mathematics',
-      createdAt: '1 week ago',
-      preview: 'Comprehensive review of calculus, linear algebra, and differential equations...',
-      isPinned: true,
-    },
-    {
-      title: 'Research Paper Draft',
-      subject: 'Literature',
-      createdAt: '3 days ago',
-      preview: 'Analysis of modernist themes in 20th century American literature...',
-      isPinned: true,
-    },
-  ];
 
   const handleQuickAction = (action: string) => {
     switch (action) {
@@ -173,18 +150,7 @@ const Dashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Pinned Notes */}
-      <div>
-        <div className="flex items-center gap-3 mb-6">
-          <Star className="h-5 w-5 text-neon-orange" />
-          <h2 className="text-xl font-semibold text-text-primary">Pinned Notes</h2>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {pinnedNotes.map((note, index) => (
-            <NoteCard key={index} {...note} />
-          ))}
-        </div>
-      </div>
+      
 
       {/* Recent Notes */}
       <div>

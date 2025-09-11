@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 GOOGLE_API_KEY = os.environ["GOOGLE_API_KEY"]
-GEMINI_MODEL_ID = "gemini-1.5-flash"
+GEMINI_MODEL_ID = "gemini-2.5-flash"
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL_ID}:generateContent"
 
 HF_OPENAI_BASE = "https://router.huggingface.co/v1"

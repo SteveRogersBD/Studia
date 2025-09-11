@@ -13,6 +13,16 @@ public class UserService {
     @Autowired
     private UserRepo userRepo;
 
+    public User login(String email, String password) {
+        User user = userRepo.findByEmail(email)
+                .orElseThrow(() ->
+                        new EntityNotFoundException("User not found with email: " + email));
+        if (!user.getPassword().equals(password)) {
+            throw new IllegalArgumentException("Invalid password");
+        }
+        return user;
+    }
+
     public User createUser(User user) {
         return userRepo.save(user);
     }
@@ -42,5 +52,5 @@ public class UserService {
         userRepo.delete(user);
         return user;
     }
-
+    
 }
